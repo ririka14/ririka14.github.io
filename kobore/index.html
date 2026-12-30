@@ -482,6 +482,9 @@
       .g-poster .play-badge { width: 58px; height: 58px; }
       .g-poster .play-badge svg { width: 23px; height: 23px; }
       /* 全画面再生専用のプレイヤー本体（画面には出さない） */
+      video.g-poster {
+        object-fit: cover;
+      }
       .fs-player {
         position: fixed;
         left: 0;
@@ -751,7 +754,7 @@
 
         <div class="profile-movie">
           <p class="movie-label">プロフィールアニメーション ― 16秒</p>
-          <button class="movie-poster" type="button" data-video-src="assets/video/profile.mp4" aria-label="コボレのプロフィールアニメーションを全画面で再生">
+          <button class="movie-poster" type="button" data-video-src="assets/video/profile.mp4" aria-label="コボレのプロフィールアニメーションを再生">
             <img src="assets/video/profile.jpg" alt="" />
             <span class="play-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
           </button>
@@ -772,7 +775,7 @@
             <dd>ドッツ側の《未返却のミィー》。零れたものを拾う者と、返されないものを抱える者とで、対になっている。</dd>
           </div>
         </dl>
-        <p style="margin: 14px 0 0; color: var(--ink-dim); font-size: 0.95rem;">2人の記録は、横へスライドして順に鑑賞できる。動画はタップすると全画面で開く。</p>
+        <p style="margin: 14px 0 0; color: var(--ink-dim); font-size: 0.95rem;">2人の記録は、横へスライドして順に鑑賞できる。動画はタップすると、その場で再生される。</p>
 
         <div class="gallery" id="gallery">
           <div class="gallery-track" id="galleryTrack" aria-label="ジョリーとコボレの鑑賞ギャラリー">
@@ -780,55 +783,55 @@
               <img src="assets/kobore-jolly.webp" alt="笑顔で手を振るジョリーの横で、袋を抱えて露骨に警戒するコボレ" width="1600" height="1600" loading="lazy" />
             </figure>
             <figure class="g-slide">
-              <button class="g-poster" type="button" data-video-src="assets/video/g-shredder.mp4" aria-label="シュレッダーの動画を全画面で再生">
+              <button class="g-poster" type="button" data-video-src="assets/video/g-shredder.mp4" aria-label="シュレッダーの動画を再生">
                 <img src="assets/video/g-shredder.jpg" alt="" loading="lazy" />
                 <span class="play-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
               </button>
             </figure>
             <figure class="g-slide">
-              <button class="g-poster" type="button" data-video-src="assets/video/g-meal.mp4" aria-label="食事風景の動画を全画面で再生">
+              <button class="g-poster" type="button" data-video-src="assets/video/g-meal.mp4" aria-label="食事風景の動画を再生">
                 <img src="assets/video/g-meal.jpg" alt="" loading="lazy" />
                 <span class="play-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
               </button>
             </figure>
             <figure class="g-slide">
-              <button class="g-poster" type="button" data-video-src="assets/video/g-santa-push.mp4" aria-label="地獄のサンタ絵図の動画を全画面で再生">
+              <button class="g-poster" type="button" data-video-src="assets/video/g-santa-push.mp4" aria-label="地獄のサンタ絵図の動画を再生">
                 <img src="assets/video/g-santa-push.jpg" alt="" loading="lazy" />
                 <span class="play-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
               </button>
             </figure>
             <figure class="g-slide">
-              <button class="g-poster" type="button" data-video-src="assets/video/g-santa-slam.mp4" aria-label="トナカイ叩きつけの動画を全画面で再生">
+              <button class="g-poster" type="button" data-video-src="assets/video/g-santa-slam.mp4" aria-label="トナカイ叩きつけの動画を再生">
                 <img src="assets/video/g-santa-slam.jpg" alt="" loading="lazy" />
                 <span class="play-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
               </button>
             </figure>
             <figure class="g-slide">
-              <button class="g-poster" type="button" data-video-src="assets/video/g-gift.mp4" aria-label="ジョリーさんの贈り物の動画を全画面で再生">
+              <button class="g-poster" type="button" data-video-src="assets/video/g-gift.mp4" aria-label="ジョリーさんの贈り物の動画を再生">
                 <img src="assets/video/g-gift.jpg" alt="" loading="lazy" />
                 <span class="play-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
               </button>
             </figure>
             <figure class="g-slide">
-              <button class="g-poster" type="button" data-video-src="assets/video/g-sackswap.mp4" aria-label="袋すり替え事件の動画を全画面で再生">
+              <button class="g-poster" type="button" data-video-src="assets/video/g-sackswap.mp4" aria-label="袋すり替え事件の動画を再生">
                 <img src="assets/video/g-sackswap.jpg" alt="" loading="lazy" />
                 <span class="play-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
               </button>
             </figure>
             <figure class="g-slide">
-              <button class="g-poster" type="button" data-video-src="assets/video/g-cliff.mp4" aria-label="崖っぷちのチョキチョキの動画を全画面で再生">
+              <button class="g-poster" type="button" data-video-src="assets/video/g-cliff.mp4" aria-label="崖っぷちのチョキチョキの動画を再生">
                 <img src="assets/video/g-cliff.jpg" alt="" loading="lazy" />
                 <span class="play-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
               </button>
             </figure>
             <figure class="g-slide">
-              <button class="g-poster" type="button" data-video-src="assets/video/g-bedtime.mp4" aria-label="就寝風景の動画を全画面で再生">
+              <button class="g-poster" type="button" data-video-src="assets/video/g-bedtime.mp4" aria-label="就寝風景の動画を再生">
                 <img src="assets/video/g-bedtime.jpg" alt="" loading="lazy" />
                 <span class="play-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
               </button>
             </figure>
             <figure class="g-slide">
-              <button class="g-poster" type="button" data-video-src="assets/video/g-slowzoom.mp4" aria-label="ジョリーさん、ゆっくりアップの動画を全画面で再生">
+              <button class="g-poster" type="button" data-video-src="assets/video/g-slowzoom.mp4" aria-label="ジョリーさん、ゆっくりアップの動画を再生">
                 <img src="assets/video/g-slowzoom.jpg" alt="" loading="lazy" />
                 <span class="play-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
               </button>
@@ -1031,59 +1034,34 @@
         btnNormal.addEventListener("click", function () { setForm(false); });
         btnAwake.addEventListener("click", function () { setForm(true); });
 
-        /* --- 動画はポスター表示のみ。タップした1本だけ読み込み、
-               スマホ標準の全画面プレイヤーで開く（インライン再生はしない） --- */
-        var fsPlayer = document.createElement("video");
-        fsPlayer.className = "fs-player";
-        fsPlayer.setAttribute("controls", "");
-        fsPlayer.setAttribute("preload", "none");
-        document.body.appendChild(fsPlayer);
-
-        function closeFsPlayer() {
-          try { fsPlayer.pause(); } catch (e) {}
-          if (fsPlayer.getAttribute("src")) {
-            fsPlayer.removeAttribute("src");
-            fsPlayer.load();
-          }
-          videoPlaying = false;
-          document.body.classList.remove("video-playing");
-        }
-        function openVideo(src) {
-          if (fsPlayer.getAttribute("src") !== src) {
-            fsPlayer.setAttribute("src", src);
-            fsPlayer.load();
-          }
-          var p = fsPlayer.play();
-          if (p && p.catch) p.catch(function () {});
-          try {
-            if (typeof fsPlayer.webkitEnterFullscreen === "function") {
-              fsPlayer.webkitEnterFullscreen();
-            } else if (fsPlayer.requestFullscreen) {
-              var r = fsPlayer.requestFullscreen();
-              if (r && r.catch) r.catch(function () {});
-            }
-          } catch (e) {}
-        }
+        /* --- サイト版の手直し（2026-12-30）：動画は全画面に飛ばさず、
+               ポスターの枠の中でそのままインライン再生する --- */
         document.querySelectorAll("[data-video-src]").forEach(function (btn) {
           btn.addEventListener("click", function () {
-            openVideo(btn.getAttribute("data-video-src"));
+            var v = document.createElement("video");
+            v.className = "g-poster g-inline-video";
+            v.setAttribute("src", btn.getAttribute("data-video-src"));
+            v.setAttribute("controls", "");
+            v.setAttribute("playsinline", "");
+            v.setAttribute("preload", "none");
+            var img = btn.querySelector("img");
+            if (img) v.setAttribute("poster", img.getAttribute("src"));
+            v.addEventListener("play", function () {
+              videoPlaying = true;
+              document.body.classList.add("video-playing");
+            });
+            v.addEventListener("pause", function () {
+              videoPlaying = false;
+              document.body.classList.remove("video-playing");
+            });
+            v.addEventListener("ended", function () {
+              videoPlaying = false;
+              document.body.classList.remove("video-playing");
+            });
+            btn.replaceWith(v);
+            var pr = v.play();
+            if (pr && pr.catch) pr.catch(function () {});
           });
-        });
-        fsPlayer.addEventListener("play", function () {
-          videoPlaying = true;
-          document.body.classList.add("video-playing");
-        });
-        /* 全画面を閉じたら読み込みを外し、ポスター表示だけの状態に戻す */
-        fsPlayer.addEventListener("webkitendfullscreen", closeFsPlayer);
-        fsPlayer.addEventListener("ended", function () {
-          if (document.fullscreenElement && document.exitFullscreen) {
-            var r = document.exitFullscreen();
-            if (r && r.catch) r.catch(function () {});
-          }
-          closeFsPlayer();
-        });
-        document.addEventListener("fullscreenchange", function () {
-          if (!document.fullscreenElement) closeFsPlayer();
         });
 
         /* --- 鑑賞ギャラリー --- */

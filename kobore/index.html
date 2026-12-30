@@ -1043,6 +1043,7 @@
             v.setAttribute("src", btn.getAttribute("data-video-src"));
             /* サイト版：標準の操作表示は出さない。タップで再生／停止だけ */
             v.setAttribute("playsinline", "");
+            v.setAttribute("loop", "");
             v.setAttribute("preload", "none");
             var img = btn.querySelector("img");
             if (img) v.setAttribute("poster", img.getAttribute("src"));

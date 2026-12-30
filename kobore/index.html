@@ -482,7 +482,7 @@
       .g-poster .play-badge { width: 58px; height: 58px; }
       .g-poster .play-badge svg { width: 23px; height: 23px; }
       /* 全画面再生専用のプレイヤー本体（画面には出さない） */
-      video.g-poster {
+      video.g-poster, video.movie-poster {
         object-fit: cover;
       }
       .fs-player {
@@ -1039,7 +1039,7 @@
         document.querySelectorAll("[data-video-src]").forEach(function (btn) {
           btn.addEventListener("click", function () {
             var v = document.createElement("video");
-            v.className = "g-poster g-inline-video";
+            v.className = btn.className + " g-inline-video";
             v.setAttribute("src", btn.getAttribute("data-video-src"));
             v.setAttribute("controls", "");
             v.setAttribute("playsinline", "");

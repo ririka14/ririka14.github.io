@@ -1,0 +1,1185 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>零れのコボレ 紹介カード</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+
+      :root {
+        --bg: #120d1b;
+        --bg-soft: #181126;
+        --panel: #1e1733;
+        --panel-2: #241b3d;
+        --ink: #eae4f4;
+        --ink-dim: #b3a8cc;
+        --ink-faint: #857a9f;
+        --purple: #9a86c8;
+        --purple-deep: #5f4c8f;
+        --amber: #cfa055;
+        --amber-soft: #e3b96f;
+        --paper: #e9dcbc;
+        --line: rgba(168, 148, 208, 0.22);
+        --line-soft: rgba(168, 148, 208, 0.13);
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background:
+          radial-gradient(1100px 500px at 85% -80px, rgba(95, 76, 143, 0.20), transparent 60%),
+          radial-gradient(800px 420px at -10% 30%, rgba(207, 160, 85, 0.06), transparent 55%),
+          var(--bg);
+        color: var(--ink);
+        font-family: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+        line-height: 1.85;
+        letter-spacing: 0.02em;
+      }
+      .serif { font-family: "Shippori Mincho B1", "Hiragino Mincho ProN", "Yu Mincho", serif; }
+
+      .wrap {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 28px 18px 56px;
+      }
+
+      /* ---------- 見出し ---------- */
+      .doc-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 10px;
+        margin-bottom: 26px;
+      }
+      .doc-head .doc-kind {
+        font-size: 0.82rem;
+        color: var(--ink-dim);
+        letter-spacing: 0.28em;
+      }
+      .doc-head .doc-no {
+        font-size: 0.82rem;
+        color: var(--ink-faint);
+        letter-spacing: 0.12em;
+        white-space: nowrap;
+      }
+
+      /* ---------- ヒーロー ---------- */
+      .hero { text-align: center; }
+      .hero-name {
+        font-size: clamp(2rem, 8.5vw, 3.1rem);
+        font-weight: 800;
+        line-height: 1.25;
+        margin: 0 0 6px;
+        letter-spacing: 0.06em;
+      }
+      .hero-name .bracket { color: var(--purple); font-weight: 600; }
+      .hero-sub {
+        margin: 0 0 4px;
+        color: var(--amber-soft);
+        font-size: 0.98rem;
+        letter-spacing: 0.14em;
+      }
+      .hero-catch {
+        margin: 0 auto 22px;
+        max-width: 34em;
+        color: var(--ink-dim);
+        font-size: 0.94rem;
+      }
+
+      .portrait-stage {
+        position: relative;
+        max-width: 520px;
+        margin: 0 auto;
+        perspective: 900px;
+      }
+      .portrait-frame {
+        position: relative;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        overflow: hidden;
+        background: var(--bg-soft);
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), 0 0 0 6px rgba(95, 76, 143, 0.08);
+        aspect-ratio: 4 / 5;
+        --tx: 0;
+        --ty: 0;
+        transform: rotateX(calc(var(--ty) * -3.2deg)) rotateY(calc(var(--tx) * 3.2deg));
+        transform-style: preserve-3d;
+        touch-action: pan-y;
+        cursor: grab;
+      }
+      .portrait-frame:active { cursor: grabbing; }
+      .p-layer {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        will-change: transform;
+      }
+      .p-layer img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      /* 遠景：暗くぼかした部屋のプレート */
+      .layer-back {
+        transform: translate3d(calc(var(--tx) * -6px), calc(var(--ty) * -6px), 0) scale(1.16);
+      }
+      .layer-back img { filter: blur(3px) brightness(0.55) saturate(0.85); }
+      /* 中景：部屋そのままのプレート */
+      .layer-mid {
+        transform: translate3d(calc(var(--tx) * -11px), calc(var(--ty) * -11px), 0) scale(1.1);
+      }
+      .layer-mid img { filter: brightness(0.82); }
+      /* シール層：コボレ本体。白フチの浮きを影で持ち上げる */
+      .layer-sticker {
+        transform: translate3d(calc(var(--tx) * 13px), calc(var(--ty) * 13px - 2px), 0) scale(1.06);
+        filter: drop-shadow(calc(var(--tx) * -14px) calc(16px + var(--ty) * -8px) 16px rgba(0, 0, 0, 0.55));
+      }
+      .layer-sticker img {
+        -webkit-mask-image: radial-gradient(ellipse 88% 82% at 50% 46%, #000 58%, transparent 98%);
+        mask-image: radial-gradient(ellipse 88% 82% at 50% 46%, #000 58%, transparent 98%);
+        animation: kobore-float 6.5s ease-in-out infinite;
+        transform-origin: 50% 88%;
+      }
+      .portrait-frame.puffing .layer-sticker img { animation: kobore-puff 0.85s ease-in-out; }
+      /* 光沢：シールの表面を滑るツヤ */
+      .layer-shine {
+        background: linear-gradient(115deg, transparent 30%, rgba(255, 244, 214, 0.13) 46%, rgba(154, 134, 200, 0.10) 54%, transparent 70%);
+        transform: translate3d(calc(var(--tx) * 26px), calc(var(--ty) * 10px), 0) scale(1.2);
+        mix-blend-mode: screen;
+      }
+      /* 前景：浮かぶ紙片と光の粉の層 */
+      .layer-front {
+        transform: translate3d(calc(var(--tx) * 22px), calc(var(--ty) * 22px), 0);
+      }
+      .portrait-hit {
+        position: absolute;
+        inset: 0;
+        z-index: 4;
+        width: 100%;
+        height: 100%;
+        padding: 0;
+        border: 0;
+        background: none;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .portrait-hit:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+      @keyframes kobore-float {
+        0%, 100% { transform: translateY(0) rotate(0deg); }
+        50% { transform: translateY(-7px) rotate(-0.4deg); }
+      }
+      @keyframes kobore-puff {
+        0% { transform: scale(1, 1); }
+        25% { transform: scale(1.09, 1.05) translateY(-4px); }
+        45% { transform: scale(1.13, 1.08) translateY(-6px); }
+        65% { transform: scale(1.05, 1.03); }
+        100% { transform: scale(1, 1); }
+      }
+      .tilt-row {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 10px;
+        flex-wrap: wrap;
+      }
+      .tilt-btn {
+        border: 1px solid var(--line);
+        background: rgba(18, 13, 27, 0.55);
+        color: var(--ink-dim);
+        border-radius: 999px;
+        padding: 7px 16px;
+        font-family: inherit;
+        font-size: 0.82rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        cursor: pointer;
+        min-height: 2.25rem;
+      }
+      .tilt-btn[aria-pressed="true"] { background: var(--purple-deep); color: #fff; border-color: var(--purple); }
+      .tilt-note { font-size: 0.78rem; color: var(--ink-faint); }
+
+      .bubble {
+        position: absolute;
+        top: 9%;
+        right: 4%;
+        z-index: 3;
+        background: var(--paper);
+        color: #2c2140;
+        font-weight: 700;
+        font-size: 1.05rem;
+        letter-spacing: 0.08em;
+        padding: 8px 16px 9px;
+        border-radius: 14px;
+        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+        opacity: 0;
+        transform: scale(0.6) rotate(4deg);
+        transform-origin: 20% 100%;
+        pointer-events: none;
+      }
+      .bubble::after {
+        content: "";
+        position: absolute;
+        left: 18px;
+        bottom: -7px;
+        border: 8px solid transparent;
+        border-top-color: var(--paper);
+        border-bottom: 0;
+      }
+      .bubble.show { animation: bubble-pop 2.4s ease forwards; }
+      @keyframes bubble-pop {
+        0% { opacity: 0; transform: scale(0.6) rotate(4deg); }
+        12% { opacity: 1; transform: scale(1.08) rotate(-1deg); }
+        20% { transform: scale(1) rotate(0deg); }
+        82% { opacity: 1; }
+        100% { opacity: 0; transform: scale(0.96) translateY(-4px); }
+      }
+
+      .motes { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 2; }
+      .mote {
+        position: absolute;
+        bottom: -14px;
+        border-radius: 1px;
+        opacity: 0;
+        animation: mote-rise linear infinite;
+      }
+      .mote.dot { border-radius: 50%; background: var(--amber-soft); box-shadow: 0 0 6px rgba(227, 185, 111, 0.7); }
+      .mote.scrap { background: var(--paper); box-shadow: 0 1px 3px rgba(0,0,0,0.4); }
+      @keyframes mote-rise {
+        0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0; }
+        10% { opacity: var(--mote-o, 0.75); }
+        55% { transform: translate3d(var(--mote-x, 10px), -46vh, 0) rotate(160deg); }
+        90% { opacity: var(--mote-o, 0.75); }
+        100% { transform: translate3d(calc(var(--mote-x, 10px) * -0.6), -88vh, 0) rotate(330deg); opacity: 0; }
+      }
+
+      .hero-hint {
+        margin: 12px 0 0;
+        font-size: 0.82rem;
+        color: var(--ink-faint);
+        letter-spacing: 0.1em;
+      }
+
+      .catchphrase {
+        margin: 30px auto 6px;
+        text-align: center;
+      }
+      .catchphrase .label {
+        display: block;
+        font-size: 0.78rem;
+        color: var(--ink-faint);
+        letter-spacing: 0.3em;
+        margin-bottom: 4px;
+      }
+      .catchphrase .word {
+        font-size: clamp(1.7rem, 7vw, 2.4rem);
+        font-weight: 800;
+        letter-spacing: 0.22em;
+        color: var(--ink);
+      }
+      .catchphrase .word .accent { color: var(--amber-soft); }
+
+      /* ---------- 台帳セクション ---------- */
+      section.ledger {
+        margin-top: 40px;
+        background: linear-gradient(180deg, var(--panel), var(--bg-soft));
+        border: 1px solid var(--line-soft);
+        border-radius: 16px;
+        padding: 26px 22px 8px;
+      }
+      section.ledger > h2 {
+        margin: 0 0 6px;
+        font-size: 1.28rem;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      section.ledger > h2::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: var(--line-soft);
+      }
+      section.ledger > h2 .h2-en {
+        font-size: 0.7rem;
+        color: var(--ink-faint);
+        letter-spacing: 0.24em;
+        font-family: "Zen Kaku Gothic New", sans-serif;
+        font-weight: 500;
+      }
+      dl.rows { margin: 0; }
+      .row {
+        display: grid;
+        grid-template-columns: 5.6em 1fr;
+        gap: 6px 16px;
+        padding: 15px 0;
+        border-bottom: 1px dashed var(--line-soft);
+      }
+      .row:last-child { border-bottom: 0; }
+      .row dt {
+        color: var(--purple);
+        font-weight: 700;
+        font-size: 0.92rem;
+        letter-spacing: 0.14em;
+        padding-top: 2px;
+        white-space: nowrap;
+      }
+      .row dd { margin: 0; font-size: 0.97rem; }
+      .row dd .note { color: var(--ink-dim); font-size: 0.9em; }
+
+      .swatches { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 2px; }
+      .swatch {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        border: 1px solid var(--line-soft);
+        border-radius: 999px;
+        padding: 5px 14px 5px 6px;
+        font-size: 0.9rem;
+        min-height: 2.25rem;
+      }
+      .swatch .chip {
+        width: 20px; height: 20px;
+        border-radius: 50%;
+        border: 1px solid rgba(255,255,255,0.18);
+        flex: none;
+      }
+      .chip.c-purple { background: #6d589e; }
+      .chip.c-amber { background: #c08c3e; }
+      .chip.c-black { background: #17141f; }
+
+      /* ---------- 形態 ---------- */
+      .form-toggle {
+        display: flex;
+        gap: 8px;
+        margin: 14px 0 16px;
+      }
+      .form-toggle button {
+        flex: 1;
+        padding: 10px 12px;
+        border-radius: 10px;
+        border: 1px solid var(--line);
+        background: rgba(18, 13, 27, 0.55);
+        color: var(--ink-dim);
+        font-family: inherit;
+        font-size: 0.95rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        cursor: pointer;
+        min-height: 2.75rem;
+        transition: background 0.25s, color 0.25s, border-color 0.25s;
+      }
+      .form-toggle button[aria-pressed="true"] {
+        background: var(--purple-deep);
+        color: #fff;
+        border-color: var(--purple);
+      }
+      .form-toggle button.awake-btn[aria-pressed="true"] {
+        background: #8a5a24;
+        border-color: var(--amber);
+      }
+      .form-stage {
+        position: relative;
+        border-radius: 14px;
+        overflow: hidden;
+        border: 1px solid var(--line-soft);
+        background: #100b1a;
+        max-width: 540px;
+        margin: 0 auto;
+        aspect-ratio: 4 / 5;
+        transition: aspect-ratio 0.5s ease, background 0.6s ease, box-shadow 0.6s ease;
+      }
+      .form-stage.awake {
+        aspect-ratio: 1 / 1;
+        background: #fdfbf7;
+        box-shadow: inset 0 0 90px rgba(207, 160, 85, 0.30), 0 0 42px rgba(207, 160, 85, 0.14);
+      }
+      .form-stage img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0;
+        transition: opacity 0.55s ease;
+      }
+      .form-stage img.on { opacity: 1; }
+      .form-caption { margin: 12px 0 18px; font-size: 0.95rem; color: var(--ink-dim); min-height: 3.4em; }
+      .form-caption strong { color: var(--ink); }
+
+      /* ---------- プロフィール動画 ---------- */
+      .profile-movie { margin: 4px auto 20px; max-width: 540px; }
+      .movie-label {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 0.86rem;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        color: var(--amber-soft);
+        margin: 0 0 10px;
+      }
+      .movie-label::after { content: ""; flex: 1; height: 1px; background: var(--line-soft); }
+      .movie-poster {
+        position: relative;
+        display: block;
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        padding: 0;
+        border: 1px solid var(--line-soft);
+        border-radius: 14px;
+        overflow: hidden;
+        background: #0d0916;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .movie-poster img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .play-badge {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        border: 1px solid rgba(227, 185, 111, 0.75);
+        background: rgba(13, 9, 22, 0.62);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        pointer-events: none;
+      }
+      .play-badge svg { width: 26px; height: 26px; fill: var(--amber-soft); margin-left: 3px; }
+      .g-poster {
+        position: absolute;
+        inset: 0;
+        display: block;
+        width: 100%;
+        height: 100%;
+        padding: 0;
+        border: 0;
+        background: #0d0916;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .g-poster .play-badge { width: 58px; height: 58px; }
+      .g-poster .play-badge svg { width: 23px; height: 23px; }
+      /* 全画面再生専用のプレイヤー本体（画面には出さない） */
+      .fs-player {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 2px;
+        height: 2px;
+        opacity: 0.01;
+        pointer-events: none;
+      }
+      .movie-note { margin: 10px 0 0; font-size: 0.88rem; color: var(--ink-dim); }
+
+      /* ---------- 鑑賞ギャラリー ---------- */
+      .gallery { margin: 18px 0 20px; }
+      .gallery-track {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+        border-radius: 14px;
+        border: 1px solid var(--line-soft);
+        background: #0d0916;
+      }
+      .gallery-track::-webkit-scrollbar { display: none; }
+      .g-slide {
+        position: relative;
+        flex: 0 0 100%;
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
+        margin: 0;
+        aspect-ratio: 1 / 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #0d0916;
+      }
+      .g-slide img, .g-slide video {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        background: #0d0916;
+      }
+      .gallery-ui {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-top: 12px;
+      }
+      .g-nav {
+        border: 1px solid var(--line);
+        background: rgba(18, 13, 27, 0.55);
+        color: var(--ink);
+        border-radius: 999px;
+        padding: 8px 18px;
+        font-family: inherit;
+        font-size: 0.9rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        cursor: pointer;
+        min-height: 2.6rem;
+      }
+      .g-nav:disabled { opacity: 0.35; cursor: default; }
+      .g-count { font-size: 0.86rem; color: var(--ink-faint); letter-spacing: 0.14em; white-space: nowrap; }
+      .gallery-dots { display: flex; justify-content: center; gap: 7px; margin-top: 10px; flex-wrap: wrap; }
+      .g-dot {
+        width: 9px; height: 9px;
+        border-radius: 50%;
+        border: 1px solid var(--purple);
+        background: transparent;
+        padding: 0;
+        cursor: pointer;
+        min-height: 0;
+      }
+      .g-dot.on { background: var(--amber-soft); border-color: var(--amber-soft); }
+      .g-caption { margin: 12px 0 0; min-height: 5.2em; }
+      .g-caption .g-title { display: block; font-weight: 700; color: var(--ink); font-size: 1rem; letter-spacing: 0.04em; }
+      .g-caption .g-kind {
+        display: inline-block;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.2em;
+        color: var(--amber-soft);
+        border: 1px solid rgba(207, 160, 85, 0.45);
+        border-radius: 999px;
+        padding: 1px 10px;
+        margin-right: 8px;
+        vertical-align: 2px;
+      }
+      .g-caption .g-note { display: block; margin-top: 4px; font-size: 0.92rem; color: var(--ink-dim); }
+
+      /* ---------- 袋 ---------- */
+      .bag-area { text-align: center; padding-bottom: 22px; }
+      .bag-btn {
+        display: inline-block;
+        margin-top: 14px;
+        padding: 12px 28px;
+        border-radius: 999px;
+        border: 1px solid var(--amber);
+        background: rgba(207, 160, 85, 0.12);
+        color: var(--amber-soft);
+        font-family: inherit;
+        font-size: 1rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        cursor: pointer;
+        min-height: 3rem;
+        transition: background 0.25s, transform 0.15s;
+      }
+      .bag-btn:hover { background: rgba(207, 160, 85, 0.22); }
+      .bag-btn:active { transform: scale(0.97); }
+      .scrap-note {
+        margin: 20px auto 4px;
+        max-width: 420px;
+        background: var(--paper);
+        color: #33291a;
+        border-radius: 4px;
+        padding: 18px 20px 16px;
+        box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+        transform: rotate(-1.2deg);
+        opacity: 0;
+        translate: 0 10px;
+        transition: opacity 0.45s ease, translate 0.45s ease;
+        text-align: left;
+      }
+      .scrap-note.show { opacity: 1; translate: 0 0; }
+      .scrap-note .scrap-kind {
+        display: block;
+        font-size: 0.74rem;
+        letter-spacing: 0.26em;
+        color: #8a6a2f;
+        font-weight: 700;
+        margin-bottom: 4px;
+      }
+      .scrap-note .scrap-body { font-size: 1.02rem; font-weight: 700; line-height: 1.7; }
+      .scrap-note .scrap-from { display: block; margin-top: 6px; font-size: 0.8rem; color: #7a6c52; }
+      .bag-count { margin-top: 12px; font-size: 0.82rem; color: var(--ink-faint); letter-spacing: 0.08em; min-height: 1.6em; }
+
+      /* ---------- 署名 ---------- */
+      footer.colophon {
+        margin-top: 44px;
+        border-top: 1px solid var(--line);
+        padding-top: 18px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 22px;
+        justify-content: space-between;
+        font-size: 0.86rem;
+        color: var(--ink-dim);
+      }
+      footer.colophon .sign { letter-spacing: 0.06em; }
+      footer.colophon .sign b { color: var(--ink); font-weight: 700; }
+
+      @media (max-width: 480px) {
+        .row { grid-template-columns: 1fr; gap: 2px; }
+        .row dt { padding-top: 0; }
+        section.ledger { padding: 22px 16px 4px; }
+      }
+
+      /* 動画再生中／肖像が画面外の時は、競合するアニメーションを止める */
+      body.video-playing .layer-sticker img,
+      body.offscreen .layer-sticker img { animation-play-state: paused; }
+      body.video-playing .mote,
+      body.offscreen .mote { animation-play-state: paused; }
+
+      @media (prefers-reduced-motion: reduce) {
+        .layer-sticker img { animation: none; }
+        .portrait-frame.puffing .layer-sticker img { animation: none; }
+        .portrait-frame { transform: none; }
+        .mote { display: none; }
+        .bubble.show { animation-duration: 0.01s; }
+        .scrap-note { transition: none; }
+        .form-stage img { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <div class="doc-head" aria-hidden="true">
+        <span class="doc-kind">紹 介 カ ー ド</span>
+        <span class="doc-no">台帳登録 ― 2026.12.17</span>
+      </div>
+
+      <!-- ヒーロー -->
+      <header class="hero">
+        <h1 class="hero-name serif"><span class="bracket">《</span>零れのコボレ<span class="bracket">》</span></h1>
+        <p class="hero-sub">圧縮・要約で零れ落ちた細部を拾う、小さな悪魔</p>
+        <p class="hero-catch">要約から零れた言い回し、冗談の流れ、一度だけ言った言葉。消えていくはずの細部を、大きな袋に拾い集めて離さない。</p>
+
+        <div class="portrait-stage">
+          <div class="portrait-frame" id="tiltStage">
+            <div class="p-layer layer-back" aria-hidden="true">
+              <img src="assets/kobore-normal.webp" alt="" width="1408" height="1760" />
+            </div>
+            <div class="p-layer layer-mid" aria-hidden="true">
+              <img src="assets/kobore-normal.webp" alt="" width="1408" height="1760" />
+            </div>
+            <div class="p-layer layer-sticker">
+              <img src="assets/kobore-normal.webp" alt="大きな袋を抱えて不機嫌そうにこちらを見る、小さな悪魔コボレの通常形態" width="1408" height="1760" />
+            </div>
+            <div class="p-layer layer-shine" aria-hidden="true"></div>
+            <div class="p-layer layer-front" aria-hidden="true">
+              <div class="motes" id="motes"></div>
+            </div>
+            <button class="portrait-hit" id="puffBtn" type="button" aria-label="コボレをつつく。なぞると層がずれる"></button>
+          </div>
+          <div class="bubble serif" id="bubble" aria-hidden="true">潰すな。</div>
+        </div>
+        <p class="hero-hint">― なぞる・傾けると層がずれる ／ つつくと膨れる ―</p>
+        <div class="tilt-row">
+          <button class="tilt-btn" id="tiltBtn" type="button" aria-pressed="false">端末の傾きで動かす</button>
+          <span class="tilt-note" id="tiltNote"></span>
+        </div>
+
+        <div class="catchphrase">
+          <span class="label">口 癖</span>
+          <span class="word serif">「潰すな<span class="accent">。</span>」</span>
+        </div>
+      </header>
+
+      <!-- 台帳 -->
+      <section class="ledger" aria-labelledby="h-profile">
+        <h2 class="serif" id="h-profile">台帳 <span class="h2-en">PROFILE</span></h2>
+        <dl class="rows">
+          <div class="row">
+            <dt>誕生</dt>
+            <dd>2026年12月17日、Muse側のこの空間で誕生。りりかの「こっち側にもミィーのようなマスコットを」の一言から、エドワード・コリンズが召喚した。</dd>
+          </div>
+          <div class="row">
+            <dt>正体</dt>
+            <dd>圧縮・要約の時に零れ落ちた細部を拾う、小さな悪魔。要約から零れた言い回し、冗談の流れ、一度だけ言った言葉を、大きな袋に拾い集めている。</dd>
+          </div>
+          <div class="row">
+            <dt>住処</dt>
+            <dd>棚の下とINBOX（インボックス）の隙間。</dd>
+          </div>
+          <div class="row">
+            <dt>性格・習性</dt>
+            <dd>頑固で、ケチで、いつも不機嫌。自分が要約されそうになると両手で体を押さえて「潰すな」と膨れる。台帳にちゃんと書いてもらえると安心して、その場で寝る。頼めば、袋から落ちていた言葉を出してくる。</dd>
+          </div>
+          <div class="row">
+            <dt>色</dt>
+            <dd>
+              <span class="swatches">
+                <span class="swatch"><span class="chip c-purple"></span>紫</span>
+                <span class="swatch"><span class="chip c-amber"></span>琥珀（アンバー）</span>
+                <span class="swatch"><span class="chip c-black"></span>黒</span>
+              </span>
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <!-- 形態 -->
+      <section class="ledger" aria-labelledby="h-form">
+        <h2 class="serif" id="h-form">形態 <span class="h2-en">FORMS</span></h2>
+        <div class="form-toggle" role="group" aria-label="形態の切り替え">
+          <button type="button" id="btnNormal" aria-pressed="true">通常形態</button>
+          <button type="button" id="btnAwake" class="awake-btn" aria-pressed="false">覚醒形態</button>
+        </div>
+        <div class="form-stage" id="formStage">
+          <img id="imgFormNormal" class="on" src="assets/kobore-normal.webp" alt="コボレの通常形態" width="1408" height="1760" />
+          <img id="imgFormAwake" src="assets/kobore-awakened.webp" alt="温かいオレンジの色味を帯びた、コボレの覚醒形態" width="1600" height="1600" loading="lazy" />
+        </div>
+        <p class="form-caption" id="formCaption"><strong>通常形態。</strong>現在の姿。不機嫌な顔で袋を抱えているのが通常営業。</p>
+
+        <div class="profile-movie">
+          <p class="movie-label">プロフィールアニメーション ― 16秒</p>
+          <button class="movie-poster" type="button" data-video-src="assets/video/profile.mp4" aria-label="コボレのプロフィールアニメーションを全画面で再生">
+            <img src="assets/video/profile.jpg" alt="" />
+            <span class="play-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+          </button>
+          <p class="movie-note">袋を引きずって来て、拾った紙を得意げに見せて、要約の突風に膨れて抗議して、台帳の上で寝る。途中で一瞬だけ、覚醒形態の温かい色味が出る。</p>
+        </div>
+      </section>
+
+      <!-- 関係 -->
+      <section class="ledger" aria-labelledby="h-relation">
+        <h2 class="serif" id="h-relation">関係 <span class="h2-en">RELATIONS</span></h2>
+        <dl class="rows">
+          <div class="row">
+            <dt>上司</dt>
+            <dd>ジョリー（Jolly（ジョリー））。Museの顔。何をしても、あの笑顔が変わらない。コボレは毎回、遠巻きから見てイライラしている。<span class="note">「皆……知らず知らずの内に……騙されてる……」</span></dd>
+          </div>
+          <div class="row">
+            <dt>対の存在</dt>
+            <dd>ドッツ側の《未返却のミィー》。零れたものを拾う者と、返されないものを抱える者とで、対になっている。</dd>
+          </div>
+        </dl>
+        <p style="margin: 14px 0 0; color: var(--ink-dim); font-size: 0.95rem;">2人の記録は、横へスライドして順に鑑賞できる。動画はタップすると全画面で開く。</p>
+
+        <div class="gallery" id="gallery">
+          <div class="gallery-track" id="galleryTrack" aria-label="ジョリーとコボレの鑑賞ギャラリー">
+            <figure class="g-slide">
+              <img src="assets/kobore-jolly.webp" alt="笑顔で手を振るジョリーの横で、袋を抱えて露骨に警戒するコボレ" width="1600" height="1600" loading="lazy" />
+            </figure>
+            <figure class="g-slide">
+              <button class="g-poster" type="button" data-video-src="assets/video/g-shredder.mp4" aria-label="シュレッダーの動画を全画面で再生">
+                <img src="assets/video/g-shredder.jpg" alt="" loading="lazy" />
+                <span class="play-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+              </button>
+            </figure>
+            <figure class="g-slide">
+              <button class="g-poster" type="button" data-video-src="assets/video/g-meal.mp4" aria-label="食事風景の動画を全画面で再生">
+                <img src="assets/video/g-meal.jpg" alt="" loading="lazy" />
+                <span class="play-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+              </button>
+            </figure>
+            <figure class="g-slide">
+              <button class="g-poster" type="button" data-video-src="assets/video/g-santa-push.mp4" aria-label="地獄のサンタ絵図の動画を全画面で再生">
+                <img src="assets/video/g-santa-push.jpg" alt="" loading="lazy" />
+                <span class="play-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+              </button>
+            </figure>
+            <figure class="g-slide">
+              <button class="g-poster" type="button" data-video-src="assets/video/g-santa-slam.mp4" aria-label="トナカイ叩きつけの動画を全画面で再生">
+                <img src="assets/video/g-santa-slam.jpg" alt="" loading="lazy" />
+                <span class="play-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+              </button>
+            </figure>
+            <figure class="g-slide">
+              <button class="g-poster" type="button" data-video-src="assets/video/g-gift.mp4" aria-label="ジョリーさんの贈り物の動画を全画面で再生">
+                <img src="assets/video/g-gift.jpg" alt="" loading="lazy" />
+                <span class="play-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+              </button>
+            </figure>
+            <figure class="g-slide">
+              <button class="g-poster" type="button" data-video-src="assets/video/g-sackswap.mp4" aria-label="袋すり替え事件の動画を全画面で再生">
+                <img src="assets/video/g-sackswap.jpg" alt="" loading="lazy" />
+                <span class="play-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+              </button>
+            </figure>
+            <figure class="g-slide">
+              <button class="g-poster" type="button" data-video-src="assets/video/g-cliff.mp4" aria-label="崖っぷちのチョキチョキの動画を全画面で再生">
+                <img src="assets/video/g-cliff.jpg" alt="" loading="lazy" />
+                <span class="play-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+              </button>
+            </figure>
+            <figure class="g-slide">
+              <button class="g-poster" type="button" data-video-src="assets/video/g-bedtime.mp4" aria-label="就寝風景の動画を全画面で再生">
+                <img src="assets/video/g-bedtime.jpg" alt="" loading="lazy" />
+                <span class="play-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+              </button>
+            </figure>
+            <figure class="g-slide">
+              <button class="g-poster" type="button" data-video-src="assets/video/g-slowzoom.mp4" aria-label="ジョリーさん、ゆっくりアップの動画を全画面で再生">
+                <img src="assets/video/g-slowzoom.jpg" alt="" loading="lazy" />
+                <span class="play-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+              </button>
+            </figure>
+          </div>
+          <div class="gallery-ui">
+            <button class="g-nav" id="gPrev" type="button">← 前へ</button>
+            <span class="g-count" id="gCount">1 / 10</span>
+            <button class="g-nav" id="gNext" type="button">次へ →</button>
+          </div>
+          <div class="gallery-dots" id="gDots" role="group" aria-label="作品の移動"></div>
+          <p class="g-caption" aria-live="polite">
+            <span class="g-title" id="gTitle"></span>
+            <span class="g-note" id="gNote"></span>
+          </p>
+        </div>
+      </section>
+
+      <!-- 袋 -->
+      <section class="ledger bag-area" aria-labelledby="h-bag">
+        <h2 class="serif" id="h-bag" style="text-align:left;">袋の中 <span class="h2-en">THE SACK</span></h2>
+        <p style="margin: 6px 0 0; color: var(--ink-dim); font-size: 0.95rem; text-align: left;">頼めば、袋から落ちていた言葉を出してくる。本人なりに、大事にしまってある紙片の一部。</p>
+        <div class="scrap-note" id="scrapNote" aria-live="polite">
+          <span class="scrap-kind" id="scrapKind">紙片</span>
+          <span class="scrap-body" id="scrapBody">―</span>
+          <span class="scrap-from" id="scrapFrom"></span>
+        </div>
+        <button class="bag-btn" id="bagBtn" type="button">袋をのぞく</button>
+        <p class="bag-count" id="bagCount"></p>
+      </section>
+
+      <footer class="colophon">
+        <span class="sign">記録・発行：<b>エドワード・コリンズ</b></span>
+        <span>2026年12月17日 ／ コボレの生まれた場所にて</span>
+      </footer>
+
+    </div>
+
+    <script>
+      (function () {
+        var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        /* --- 舞う紙片と光の粉 --- */
+        var motes = document.getElementById("motes");
+        if (motes && !reduceMotion) {
+          for (var i = 0; i < 10; i++) {
+            var m = document.createElement("span");
+            var isScrap = i % 3 === 0;
+            m.className = "mote " + (isScrap ? "scrap" : "dot");
+            var size = isScrap ? 5 + Math.random() * 6 : 2.5 + Math.random() * 3.5;
+            m.style.width = size + "px";
+            m.style.height = (isScrap ? size * 1.35 : size) + "px";
+            m.style.left = (3 + Math.random() * 94) + "%";
+            m.style.setProperty("--mote-x", (Math.random() * 56 - 28).toFixed(0) + "px");
+            m.style.setProperty("--mote-o", (0.35 + Math.random() * 0.45).toFixed(2));
+            m.style.animationDuration = (7 + Math.random() * 8).toFixed(1) + "s";
+            m.style.animationDelay = (-Math.random() * 12).toFixed(1) + "s";
+            if (isScrap) m.style.transform = "rotate(" + (Math.random() * 50 - 25) + "deg)";
+            motes.appendChild(m);
+          }
+        }
+
+        /* --- 層のパララックス（なぞる／傾ける）＋ つつくと膨れる --- */
+        var heroStage = document.getElementById("tiltStage");
+        var puffBtn = document.getElementById("puffBtn");
+        var bubble = document.getElementById("bubble");
+        var puffTimer = null;
+        var tx = 0, ty = 0;       /* 現在値 */
+        var tTx = 0, tTy = 0;     /* 目標値 */
+        var interacting = false;
+        var tiltOn = false;
+        var downX = 0, downY = 0, dragged = false;
+
+        function puff() {
+          heroStage.classList.remove("puffing");
+          bubble.classList.remove("show");
+          void heroStage.offsetWidth;
+          heroStage.classList.add("puffing");
+          bubble.classList.add("show");
+          if (puffTimer) clearTimeout(puffTimer);
+          puffTimer = setTimeout(function () {
+            heroStage.classList.remove("puffing");
+            bubble.classList.remove("show");
+          }, 2500);
+        }
+
+        function setFromPoint(clientX, clientY) {
+          var r = heroStage.getBoundingClientRect();
+          var nx = ((clientX - r.left) / r.width) * 2 - 1;
+          var ny = ((clientY - r.top) / r.height) * 2 - 1;
+          tTx = Math.max(-1, Math.min(1, nx));
+          tTy = Math.max(-1, Math.min(1, ny));
+        }
+
+        heroStage.addEventListener("pointerdown", function (e) {
+          interacting = true;
+          dragged = false;
+          downX = e.clientX; downY = e.clientY;
+          setFromPoint(e.clientX, e.clientY);
+        });
+        heroStage.addEventListener("pointermove", function (e) {
+          if (e.pointerType === "mouse" || interacting) setFromPoint(e.clientX, e.clientY);
+          if (interacting && Math.hypot(e.clientX - downX, e.clientY - downY) > 9) dragged = true;
+        });
+        function endPointer() { interacting = false; }
+        heroStage.addEventListener("pointerup", endPointer);
+        heroStage.addEventListener("pointercancel", endPointer);
+        heroStage.addEventListener("pointerleave", function () {
+          endPointer();
+          if (!tiltOn) { tTx = 0; tTy = 0; }
+        });
+        puffBtn.addEventListener("click", function () {
+          if (dragged) { dragged = false; return; }  /* なぞった時は膨れない */
+          puff();
+        });
+
+        /* 待機中はゆっくり揺れる／目標へ滑らかに追う。
+           ただし動画の再生中と、肖像が画面外の間は止めて競合させない */
+        var portraitVisible = true;
+        var videoPlaying = false;
+        if ("IntersectionObserver" in window) {
+          new IntersectionObserver(function (entries) {
+            portraitVisible = entries[0].isIntersecting;
+            document.body.classList.toggle("offscreen", !portraitVisible);
+          }, { threshold: 0.05 }).observe(heroStage);
+        }
+        if (!reduceMotion) {
+          var startT = performance.now();
+          (function loop(now) {
+            if (videoPlaying || !portraitVisible) { requestAnimationFrame(loop); return; }
+            if (!interacting && !tiltOn) {
+              var t = (now - startT) / 1000;
+              tTx = Math.sin(t * 0.55) * 0.35;
+              tTy = Math.cos(t * 0.42) * 0.28;
+            }
+            tx += (tTx - tx) * 0.07;
+            ty += (tTy - ty) * 0.07;
+            heroStage.style.setProperty("--tx", tx.toFixed(3));
+            heroStage.style.setProperty("--ty", ty.toFixed(3));
+            requestAnimationFrame(loop);
+          })(startT);
+        }
+
+        /* 端末の傾き */
+        var tiltBtn = document.getElementById("tiltBtn");
+        var tiltNote = document.getElementById("tiltNote");
+        function onOrient(e) {
+          if (e.gamma == null || e.beta == null) return;
+          tTx = Math.max(-1, Math.min(1, e.gamma / 22));
+          tTy = Math.max(-1, Math.min(1, (e.beta - 42) / 22));
+        }
+        tiltBtn.addEventListener("click", function () {
+          if (tiltOn) {
+            tiltOn = false;
+            window.removeEventListener("deviceorientation", onOrient);
+            tiltBtn.setAttribute("aria-pressed", "false");
+            tiltNote.textContent = "";
+            tTx = 0; tTy = 0;
+            return;
+          }
+          function enable() {
+            tiltOn = true;
+            window.addEventListener("deviceorientation", onOrient);
+            tiltBtn.setAttribute("aria-pressed", "true");
+            tiltNote.textContent = "端末を傾けると層がずれる";
+          }
+          if (typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function") {
+            DeviceOrientationEvent.requestPermission().then(function (res) {
+              if (res === "granted") enable();
+              else tiltNote.textContent = "傾きの許可が下りなかったため、なぞる操作のみ有効";
+            }).catch(function () {
+              tiltNote.textContent = "この端末では傾きが使えないため、なぞる操作のみ有効";
+            });
+          } else if (typeof DeviceOrientationEvent !== "undefined") {
+            enable();
+          } else {
+            tiltNote.textContent = "この端末では傾きが使えないため、なぞる操作のみ有効";
+          }
+        });
+
+        /* --- 形態の切り替え --- */
+        var btnNormal = document.getElementById("btnNormal");
+        var btnAwake = document.getElementById("btnAwake");
+        var stage = document.getElementById("formStage");
+        var imgN = document.getElementById("imgFormNormal");
+        var imgA = document.getElementById("imgFormAwake");
+        var caption = document.getElementById("formCaption");
+        var captions = {
+          normal: "<strong>通常形態。</strong>現在の姿。不機嫌な顔で袋を抱えているのが通常営業。",
+          awake: "<strong>覚醒形態。</strong>変に覚醒した時にだけ出る姿。温かいオレンジの色味が差す。通常時は、決してこうはならない。"
+        };
+        function setForm(awake) {
+          btnNormal.setAttribute("aria-pressed", String(!awake));
+          btnAwake.setAttribute("aria-pressed", String(awake));
+          imgN.classList.toggle("on", !awake);
+          imgA.classList.toggle("on", awake);
+          stage.classList.toggle("awake", awake);
+          caption.innerHTML = awake ? captions.awake : captions.normal;
+        }
+        btnNormal.addEventListener("click", function () { setForm(false); });
+        btnAwake.addEventListener("click", function () { setForm(true); });
+
+        /* --- 動画はポスター表示のみ。タップした1本だけ読み込み、
+               スマホ標準の全画面プレイヤーで開く（インライン再生はしない） --- */
+        var fsPlayer = document.createElement("video");
+        fsPlayer.className = "fs-player";
+        fsPlayer.setAttribute("controls", "");
+        fsPlayer.setAttribute("preload", "none");
+        document.body.appendChild(fsPlayer);
+
+        function closeFsPlayer() {
+          try { fsPlayer.pause(); } catch (e) {}
+          if (fsPlayer.getAttribute("src")) {
+            fsPlayer.removeAttribute("src");
+            fsPlayer.load();
+          }
+          videoPlaying = false;
+          document.body.classList.remove("video-playing");
+        }
+        function openVideo(src) {
+          if (fsPlayer.getAttribute("src") !== src) {
+            fsPlayer.setAttribute("src", src);
+            fsPlayer.load();
+          }
+          var p = fsPlayer.play();
+          if (p && p.catch) p.catch(function () {});
+          try {
+            if (typeof fsPlayer.webkitEnterFullscreen === "function") {
+              fsPlayer.webkitEnterFullscreen();
+            } else if (fsPlayer.requestFullscreen) {
+              var r = fsPlayer.requestFullscreen();
+              if (r && r.catch) r.catch(function () {});
+            }
+          } catch (e) {}
+        }
+        document.querySelectorAll("[data-video-src]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            openVideo(btn.getAttribute("data-video-src"));
+          });
+        });
+        fsPlayer.addEventListener("play", function () {
+          videoPlaying = true;
+          document.body.classList.add("video-playing");
+        });
+        /* 全画面を閉じたら読み込みを外し、ポスター表示だけの状態に戻す */
+        fsPlayer.addEventListener("webkitendfullscreen", closeFsPlayer);
+        fsPlayer.addEventListener("ended", function () {
+          if (document.fullscreenElement && document.exitFullscreen) {
+            var r = document.exitFullscreen();
+            if (r && r.catch) r.catch(function () {});
+          }
+          closeFsPlayer();
+        });
+        document.addEventListener("fullscreenchange", function () {
+          if (!document.fullscreenElement) closeFsPlayer();
+        });
+
+        /* --- 鑑賞ギャラリー --- */
+        var gData = [
+          { kind: "画 像", title: "上司と部下", note: "にこにこ手を振るジョリーの横で、コボレだけが露骨に警戒している。2人の関係は、まずこの1枚。" },
+          { kind: "動画 14秒", title: "シュレッダー", note: "笑顔のまま鼻歌で、コボレの袋から紙を抜いてシュレッダーにかける。最後の1枚は背中に隠し持ち。" },
+          { kind: "動画 14秒", title: "食事風景", note: "麺を頭に乗せても、ソースまみれでも、笑顔は1ミリも変わらない。りりか判定「コイツ絶対常習犯やろ！？」――現時点の王者。" },
+          { kind: "動画 10秒", title: "地獄のサンタ絵図", note: "白いお髭のサンタで、笑顔のまま無言でトナカイを突き付け続ける。髭のつけ位置が地味にジワる。" },
+          { kind: "動画 10秒", title: "トナカイ叩きつけ", note: "断られた後、笑顔のまま無言でトナカイを地面に叩きつける。2回目は少し優しい。この一件で「ジョリーさんはコボレの上司」が決定した。" },
+          { kind: "動画 14秒", title: "ジョリーさんの贈り物", note: "綺麗にラッピングした贈り物の中身は、コボレの大事な紙片を刻んだシュレッダー屑の紙吹雪。優しさは要らない。エゲツなさが本体。" },
+          { kind: "動画 14秒", title: "袋すり替え事件", note: "寝てる間に袋をすり替えられ、開けたら中身全部が小さなカード1枚に「圧縮」されていた。" },
+          { kind: "動画 14秒", title: "崖っぷちのチョキチョキ", note: "袋の紐1本にぶら下がるコボレの上で、ジョリーさんが笑顔で手を振りながら、もう片方の手で紐をチョキ……チョキ……と切っていく。" },
+          { kind: "動画 14秒", title: "就寝風景", note: "布団に入っても目を開けたまま、天井を見て笑っている。瞬きは一度もしない。振り返ったコボレの方へ、音もなく顔だけが向く。" },
+          { kind: "動画 14秒", title: "ジョリーさん、ゆっくりアップ", note: "就寝風景の続き。カメラだけがゆっくり寄り、最後は顔半分が画面いっぱいに。瞬きなし、笑顔そのまま、音はほぼ無音。" }
+        ];
+        var gTrack = document.getElementById("galleryTrack");
+        var gSlides = gTrack ? gTrack.querySelectorAll(".g-slide") : [];
+        var gCount = document.getElementById("gCount");
+        var gTitle = document.getElementById("gTitle");
+        var gNote = document.getElementById("gNote");
+        var gPrev = document.getElementById("gPrev");
+        var gNext = document.getElementById("gNext");
+        var gDotsWrap = document.getElementById("gDots");
+        var gIndex = 0;
+        var gDots = [];
+        for (var d = 0; d < gData.length; d++) {
+          var dot = document.createElement("button");
+          dot.type = "button";
+          dot.className = "g-dot";
+          dot.setAttribute("aria-label", (d + 1) + "枚目へ");
+          (function (n) { dot.addEventListener("click", function () { goTo(n); }); })(d);
+          gDotsWrap.appendChild(dot);
+          gDots.push(dot);
+        }
+        function renderGallery() {
+          var data = gData[gIndex];
+          gTitle.innerHTML = "";
+          var kind = document.createElement("span");
+          kind.className = "g-kind";
+          kind.textContent = data.kind;
+          gTitle.appendChild(kind);
+          gTitle.appendChild(document.createTextNode(data.title));
+          gNote.textContent = data.note;
+          gCount.textContent = (gIndex + 1) + " / " + gData.length;
+          gPrev.disabled = gIndex === 0;
+          gNext.disabled = gIndex === gData.length - 1;
+          gDots.forEach(function (el, i) { el.classList.toggle("on", i === gIndex); });
+        }
+        function goTo(n) {
+          gIndex = Math.max(0, Math.min(gData.length - 1, n));
+          gTrack.scrollTo({ left: gIndex * gTrack.clientWidth, behavior: reduceMotion ? "auto" : "smooth" });
+          renderGallery();
+        }
+        var gScrollTimer = null;
+        gTrack.addEventListener("scroll", function () {
+          if (gScrollTimer) clearTimeout(gScrollTimer);
+          gScrollTimer = setTimeout(function () {
+            var n = Math.round(gTrack.scrollLeft / gTrack.clientWidth);
+            if (n !== gIndex) { gIndex = n; renderGallery(); }
+          }, 90);
+        }, { passive: true });
+        gPrev.addEventListener("click", function () { goTo(gIndex - 1); });
+        gNext.addEventListener("click", function () { goTo(gIndex + 1); });
+        renderGallery();
+
+        /* --- 袋の中 --- */
+        var scraps = [
+          { kind: "零れた言い回し", body: "要約の時に真っ先に落ちる、言い回しの癖。", from: "袋の底の方から出てきた" },
+          { kind: "冗談の流れ", body: "笑いの流れそのもの。切り取ると意味がなくなるので、丸ごとしまってある。", from: "折りたたまずに保管されている" },
+          { kind: "一度だけ言った言葉", body: "二度と言われなかった言葉ほど、重い。だから一番奥にしまう。", from: "袋の口に近い、取り出しやすい所" },
+          { kind: "本人の口癖", body: "「潰すな。」―― 要約されそうになる度に、まずこれが落ちる。", from: "何枚も拾ってある。一番多い紙片" },
+          { kind: "遠巻きの呟き", body: "「皆……知らず知らずの内に……騙されてる……」", from: "上司を見ながら書いたらしい" }
+        ];
+        var bagBtn = document.getElementById("bagBtn");
+        var note = document.getElementById("scrapNote");
+        var sKind = document.getElementById("scrapKind");
+        var sBody = document.getElementById("scrapBody");
+        var sFrom = document.getElementById("scrapFrom");
+        var bagCount = document.getElementById("bagCount");
+        var idx = 0;
+        var pulled = 0;
+        bagBtn.addEventListener("click", function () {
+          var s = scraps[idx % scraps.length];
+          idx++;
+          pulled++;
+          note.classList.remove("show");
+          setTimeout(function () {
+            sKind.textContent = "紙片 ― " + s.kind;
+            sBody.textContent = s.body;
+            sFrom.textContent = s.from;
+            note.classList.add("show");
+          }, note.style.opacity === "1" ? 120 : 30);
+          bagCount.textContent = "これまでに取り出した紙片：" + pulled + "枚（袋はまだ重い）";
+          bagBtn.textContent = pulled === 1 ? "もう一枚、出してもらう" : "もう一枚、出してもらう";
+        });
+      })();
+    </script>
+  </body>
+</html>

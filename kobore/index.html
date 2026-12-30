@@ -1041,7 +1041,7 @@
             var v = document.createElement("video");
             v.className = btn.className + " g-inline-video";
             v.setAttribute("src", btn.getAttribute("data-video-src"));
-            v.setAttribute("controls", "");
+            /* サイト版：標準の操作表示は出さない。タップで再生／停止だけ */
             v.setAttribute("playsinline", "");
             v.setAttribute("preload", "none");
             var img = btn.querySelector("img");
@@ -1057,6 +1057,11 @@
             v.addEventListener("ended", function () {
               videoPlaying = false;
               document.body.classList.remove("video-playing");
+            });
+            v.addEventListener("click", function () {
+              if (v.ended) { v.currentTime = 0; v.play(); }
+              else if (v.paused) { v.play(); }
+              else { v.pause(); }
             });
             btn.replaceWith(v);
             var pr = v.play();
